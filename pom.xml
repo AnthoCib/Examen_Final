@@ -192,8 +192,16 @@
                       bloquea los sockets AF_UNIX aparece:
                         IOException: Unable to establish loopback connection
                       Se redirige esa ruta a target/ para que la sesion de Appium pueda crearse.
+
+                      IMPORTANTE: las comillas alrededor del -D son obligatorias. La ruta del
+                      proyecto contiene espacios ("Pruebas de Software") y Failsafe lanza el fork
+                      via cmd.exe /X /C. Sin comillas, cmd parte el argumento y la JVM recibe
+                      "de" como clase principal, muriendo con exit code 1 antes de arrancar:
+                        The forked VM terminated without properly saying goodbye
+                        ClassNotFoundException: de
+                      Cualquier flag que se agregue aca debe ir entrecomillado por separado.
                     -->
-                    <argLine>-Djdk.net.unixdomain.tmpdir=${project.build.directory}</argLine>
+                    <argLine>"-Djdk.net.unixdomain.tmpdir=${project.build.directory}"</argLine>
                 </configuration>
                 <executions>
                     <execution>

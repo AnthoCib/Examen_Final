@@ -2,7 +2,7 @@
   "platformName": "Android",
   "appium:automationName": "UiAutomator2",
   "appium:deviceName": "emulator-5554",
-  "appium:app": "C:\\Users\\Chris\\Documents\\appium-citberbank\\app\\ciberbank-debug.apk",
+  "appium:app": "D:/PruebasdeSoftware/appium-ciberbank/app/ciberbank-debug.apk",
   "appium:appPackage": "edu.pe.cibertec.ciberbank",
   "appium:appActivity": ".ui.SplashActivity",
   "appium:autoGrantPermissions": true,

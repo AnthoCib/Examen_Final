@@ -25,6 +25,6 @@ Característica: Inicio de sesión en CiberBank
     Entonces debería ver el mensaje de error "<mensaje>"
 
     Ejemplos:
-      | usuario   | clave       | mensaje                                |
-      | jaime     | otraClave   | Credenciales inválidas                 |
-      | bloqueado | Cibertec123 | Usuario bloqueado. Contacte a soporte  |
+      | usuario   | clave       | mensaje                               |
+      | bloqueado | Cibertec123 | Usuario bloqueado. Contacte a soporte |
+      |           |             | El usuario es obligatorio             |

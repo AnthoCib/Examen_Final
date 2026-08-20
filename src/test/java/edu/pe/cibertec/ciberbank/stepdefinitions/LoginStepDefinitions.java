@@ -1,10 +1,10 @@
 package edu.pe.cibertec.ciberbank.stepdefinitions;
 
+import edu.pe.cibertec.ciberbank.questions.MensajeDeError;
 import edu.pe.cibertec.ciberbank.questions.TextoDe;
 import edu.pe.cibertec.ciberbank.tasks.EsperarLaPantallaDeLogin;
 import edu.pe.cibertec.ciberbank.tasks.IniciarSesion;
 import edu.pe.cibertec.ciberbank.userinterface.DashboardScreen;
-import edu.pe.cibertec.ciberbank.userinterface.LoginScreen;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.es.Cuando;
@@ -13,20 +13,24 @@ import io.cucumber.java.es.Entonces;
 import io.cucumber.java.es.Y;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
+import net.serenitybdd.screenplay.ensure.Ensure;
 
-import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
-import static org.hamcrest.Matchers.is;
 
 public class LoginStepDefinitions {
 
-    @Before
+    /**
+     * El filtro por etiqueta es obligatorio: los hooks de Cucumber son globales al glue,
+     * asi que sin el este @Before tambien correria en los escenarios de @transferencia,
+     * montando el escenario dos veces.
+     */
+    @Before("@login")
     public void preparaEscenario() {
         OnStage.setTheStage(new OnlineCast());
     }
 
-    @After
+    @After("@login")
     public void cierraEscenario() {
         OnStage.drawTheCurtain();
     }
@@ -47,22 +51,25 @@ public class LoginStepDefinitions {
 
     @Entonces("debería ver el saludo {string}")
     public void deberia_ver_el_saludo(String saludo) {
-        theActorInTheSpotlight().should(
-                seeThat("el saludo del dashboard", TextoDe.el(DashboardScreen.SALUDO), is(saludo))
+        theActorInTheSpotlight().attemptsTo(
+                Ensure.thatTheAnswerTo("el saludo del dashboard",
+                        TextoDe.el(DashboardScreen.SALUDO)).isEqualTo(saludo)
         );
     }
 
     @Y("el saldo mostrado debería ser {string}")
     public void el_saldo_mostrado_deberia_ser(String saldo) {
-        theActorInTheSpotlight().should(
-                seeThat("el saldo de la cuenta principal", TextoDe.el(DashboardScreen.SALDO_PRINCIPAL), is(saldo))
+        theActorInTheSpotlight().attemptsTo(
+                Ensure.thatTheAnswerTo("el saldo de la cuenta principal",
+                        TextoDe.el(DashboardScreen.SALDO_PRINCIPAL)).isEqualTo(saldo)
         );
     }
 
     @Entonces("debería ver el mensaje de error {string}")
     public void deberia_ver_el_mensaje_de_error(String mensaje) {
-        theActorInTheSpotlight().should(
-                seeThat("el mensaje de error del login", TextoDe.el(LoginScreen.ERROR_LOGIN), is(mensaje))
+        theActorInTheSpotlight().attemptsTo(
+                Ensure.thatTheAnswerTo("el mensaje de error mostrado",
+                        MensajeDeError.visible()).isEqualTo(mensaje)
         );
     }
 }

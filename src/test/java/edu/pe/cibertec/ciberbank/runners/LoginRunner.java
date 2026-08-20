@@ -9,7 +9,9 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features")
+// Se selecciona el feature puntual: apuntar a la carpeta "features" haria que este
+// runner y TransferenciaRunner ejecutaran ambos features, duplicando cada escenario.
+@SelectClasspathResource("features/login.feature")
 @ConfigurationParameter(
         key = GLUE_PROPERTY_NAME,
         value = "edu.pe.cibertec.ciberbank.stepdefinitions"
